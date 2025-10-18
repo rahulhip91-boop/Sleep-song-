@@ -1,0 +1,335 @@
+<!doctype html>
+
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Night Sleep Song — नींद का गीत</title>
+  <style>
+    :root{
+      --bg1:#0f172a; /* deep navy */
+      --bg2:#0b3b8c; /* friendly blue */
+      --glass: rgba(255,255,255,0.06);
+      --muted: rgba(255,255,255,0.75);
+      --accent: #89c2ff;
+      --soft: 18px;
+      font-family: Inter, system-ui, -apple-system, 'Noto Sans', 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}body{
+  background: radial-gradient(1200px 600px at 10% 15%, rgba(137,194,255,0.06), transparent),
+              linear-gradient(180deg,var(--bg1),var(--bg2));
+  color: #eaf2ff;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  display:flex;align-items:center;justify-content:center;padding:24px;
+}
+
+.card{
+  width:100%;max-width:980px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border-radius:18px;padding:22px;box-shadow:0 10px 40px rgba(2,6,23,0.6);backdrop-filter: blur(8px);
+  display:grid;grid-template-columns: 1fr 380px;gap:20px;align-items:center;
+}
+
+@media (max-width:880px){.card{grid-template-columns:1fr;padding:18px}}
+
+.left{
+  padding:18px 8px;
+}
+h1{margin:0 0 6px;font-size:28px;letter-spacing:0.2px}
+p.lead{margin:0 0 14px;color:var(--muted);font-size:15px}
+
+.moon{
+  width:100%;height:160px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.04), transparent 25%),
+              linear-gradient(135deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+  position:relative;overflow:hidden;margin-bottom:14px;
+}
+.moon .sky{
+  position:absolute;inset:0;pointer-events:none;
+  background-image: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.04) 0px, transparent 30%),
+                    radial-gradient(circle at 80% 60%, rgba(255,255,255,0.03) 0px, transparent 30%);
+  opacity:0.9;
+}
+.moon .moon-icon{width:88px;height:88px;border-radius:50%;background:linear-gradient(180deg,#fff3,#dfeeff);box-shadow:0 8px 30px rgba(8,20,60,0.6) inset, 0 6px 20px rgba(0,0,0,0.4);transform:translateY(0);}
+
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{
+  background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);cursor:pointer;font-weight:600;color:var(--accent);
+  display:inline-flex;gap:8px;align-items:center;box-shadow:0 4px 14px rgba(4,10,30,0.4);
+}
+.btn.big{padding:14px 18px;font-size:15px}
+.btn.ghost{background:transparent;border:1px dashed rgba(255,255,255,0.04);color:var(--muted)}
+
+.slider{width:100%;-webkit-appearance:none;height:6px;border-radius:999px;background:linear-gradient(90deg,var(--accent),rgba(255,255,255,0.08));outline:none}
+.small{font-size:13px;color:var(--muted)}
+
+.right{
+  padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.03);
+}
+.meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.meta .time{font-weight:700;font-size:20px}
+.meta .status{font-size:13px;color:var(--muted)}
+
+.toggle{display:flex;gap:10px;align-items:center}
+.chip{padding:8px 10px;border-radius:999px;background:var(--glass);font-weight:600;color:var(--muted)}
+
+.ambient-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media (max-width:600px){.ambient-list{grid-template-columns:1fr}}
+.ambient{display:flex;gap:8px;align-items:center;padding:8px;border-radius:10px;background:rgba(255,255,255,0.02);cursor:pointer;border:1px solid rgba(255,255,255,0.02)}
+.ambient input{display:none}
+.small-muted{font-size:13px;color:var(--muted)}
+
+footer{margin-top:14px;color:var(--muted);font-size:13px}
+
+/* subtle float animation */
+@keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+.moon .moon-icon{animation:floaty 6s ease-in-out infinite}
+
+/* friendly modifications: rounded, larger tap targets */
+.btn, .ambient{user-select:none}
+.brand{display:flex;gap:10px;align-items:center}
+.logo-dot{width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 6px 18px rgba(137,194,255,0.12)}
+
+  </style>
+</head>
+<body>
+  <div class="card" role="application" aria-label="Night Sleep Song player">
+    <div class="left">
+      <div class="brand"><div class="logo-dot" aria-hidden="true"></div><div>
+        <div style="font-weight:700">Night Sleep Song</div>
+        <div style="font-size:12px;color:var(--muted)">Ek friendly, blue aur chill design</div>
+      </div></div><h1>Shaant Raat — सो जाओ</h1>
+  <p class="lead">Suno soft music aur deep breathing ko follow karo. Website mobile-friendly hai — play karo aur aankh band karo.</p>
+
+  <div class="moon" aria-hidden="true">
+    <div class="moon-icon" title="Moon"></div>
+    <div class="sky"></div>
+  </div>
+
+  <div>
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;">
+      <button class="btn big" id="playBtn">▶ Play</button>
+      <button class="btn ghost" id="pauseBtn">⏸ Pause</button>
+      <button class="btn" id="stopBtn">■ Stop</button>
+      <div style="flex:1"></div>
+      <div class="chip small-muted" id="loopChip">Loop: Off</div>
+    </div>
+
+    <div style="margin-bottom:12px">
+      <input id="seek" type="range" min="0" max="100" value="0" class="slider" aria-label="Seek" />
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px">
+        <div id="currentTime">0:00</div>
+        <div id="duration">0:00</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;align-items:center;">
+      <label style="display:flex;gap:8px;align-items:center;width:100%">
+        <div style="min-width:56px" class="small-muted">Volume</div>
+        <input id="vol" type="range" min="0" max="1" step="0.01" value="0.6" class="slider" />
+      </label>
+    </div>
+
+    <div style="margin-top:14px">
+      <div class="small-muted">Sleep timer</div>
+      <div style="display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap">
+        <button class="btn" data-min="10">10 min</button>
+        <button class="btn" data-min="20">20 min</button>
+        <button class="btn" data-min="30">30 min</button>
+        <button class="btn" id="cancelTimer">Cancel</button>
+      </div>
+      <div style="margin-top:8px;color:var(--muted);font-size:13px" id="timerStatus">Timer: Off</div>
+    </div>
+
+  </div>
+
+  <footer>
+    Tip: Apna khud ka mp3 upload karne ke liye `song.mp3` ko same folder me daalo ya audio source change karo. (Neeche instructions)
+  </footer>
+</div>
+
+<aside class="right">
+  <div class="meta">
+    <div>
+      <div class="time" id="greeting">Good night</div>
+      <div class="small-muted status">Relax, breathe and listen</div>
+    </div>
+    <div class="chip">Blue • Friendly</div>
+  </div>
+
+  <div class="small-muted">Ambient sounds</div>
+  <div class="ambient-list" role="list">
+    <label class="ambient" data-src="" title="No ambient" role="listitem"><input type="radio" name="amb" checked />
+      <div style="flex:1"><strong>None</strong><div class="small-muted">Plain music</div></div>
+    </label>
+    <label class="ambient" data-src="https://cdn.pixabay.com/download/audio/2021/10/14/audio_5f1a3b4f1d.mp3?filename=rain-ambient-11041.mp3" role="listitem">
+      <input type="radio" name="amb" />
+      <div style="flex:1"><strong>Rain</strong><div class="small-muted">Soft rain in background</div></div>
+    </label>
+    <label class="ambient" data-src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_9b2b2c63b9.mp3?filename=ocean-waves-10831.mp3" role="listitem">
+      <input type="radio" name="amb" />
+      <div style="flex:1"><strong>Waves</strong><div class="small-muted">Calm sea waves</div></div>
+    </label>
+    <label class="ambient" data-src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_b9c9fb5fb6.mp3?filename=wind-chimes-122865.mp3" role="listitem">
+      <input type="radio" name="amb" />
+      <div style="flex:1"><strong>Chimes</strong><div class="small-muted">Gentle chimes</div></div>
+    </label>
+  </div>
+
+  <div style="margin-top:14px">
+    <div class="small-muted">Player source</div>
+    <div style="margin-top:8px;display:flex;gap:8px;align-items:center">
+      <input id="filePicker" type="file" accept="audio/*" style="flex:1" />
+      <button class="btn" id="useSample">Use sample</button>
+    </div>
+    <div style="margin-top:8px;color:var(--muted);font-size:13px">Current: <span id="sourceName">sample-track</span></div>
+  </div>
+
+  <div style="margin-top:14px">
+    <div class="small-muted">Accessibility</div>
+    <div style="margin-top:8px;color:var(--muted);font-size:13px">Keyboard: Space = Play/Pause, Arrow Left/Right = seek, Up/Down = volume</div>
+  </div>
+
+  <div style="margin-top:14px">
+    <div class="small-muted">Quote</div>
+    <div style="margin-top:8px;font-size:15px;color:var(--muted)">"Deep breaths, soft thoughts — good night."</div>
+  </div>
+
+</aside>
+
+<!-- Hidden audio elements -->
+<audio id="mainAudio" preload="auto" loop=false>
+  <source src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_9b2b2c63b9.mp3?filename=ocean-waves-10831.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+<audio id="ambientAudio" preload="auto" loop=true></audio>
+
+  </div>  <script>
+    // Elements
+    const main = document.getElementById('mainAudio');
+    const ambient = document.getElementById('ambientAudio');
+    const playBtn = document.getElementById('playBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const seek = document.getElementById('seek');
+    const currentTime = document.getElementById('currentTime');
+    const durationEl = document.getElementById('duration');
+    const vol = document.getElementById('vol');
+    const loopChip = document.getElementById('loopChip');
+    const timerStatus = document.getElementById('timerStatus');
+    const filePicker = document.getElementById('filePicker');
+    const sourceName = document.getElementById('sourceName');
+    const useSample = document.getElementById('useSample');
+
+    // State
+    let timerId = null;
+    let isLoop = false;
+
+    // Setup
+    main.volume = parseFloat(vol.value);
+    ambient.volume = 0.35;
+
+    // Update duration when metadata loaded
+    main.addEventListener('loadedmetadata', ()=>{
+      durationEl.textContent = formatTime(main.duration || 0);
+      seek.max = Math.floor(main.duration || 0);
+    });
+
+    main.addEventListener('timeupdate', ()=>{
+      seek.value = Math.floor(main.currentTime);
+      currentTime.textContent = formatTime(main.currentTime);
+    });
+
+    // Controls
+    playBtn.addEventListener('click', async ()=>{
+      try{await main.play(); await ambient.play(); updatePlayUI(true);}catch(e){console.warn(e)}
+    });
+    pauseBtn.addEventListener('click', ()=>{main.pause(); ambient.pause(); updatePlayUI(false)});
+    stopBtn.addEventListener('click', ()=>{main.pause(); main.currentTime=0; ambient.pause(); ambient.currentTime=0; updatePlayUI(false)});
+
+    seek.addEventListener('input', ()=>{main.currentTime = seek.value});
+    vol.addEventListener('input', ()=>{main.volume = vol.value});
+
+    // Loop toggle by clicking chip
+    loopChip.addEventListener('click', ()=>{
+      isLoop = !isLoop; main.loop = isLoop; loopChip.textContent = 'Loop: ' + (isLoop? 'On':'Off');
+    });
+
+    // Ambient selection
+    document.querySelectorAll('.ambient').forEach(label=>{
+      label.addEventListener('click', ()=>{
+        const src = label.dataset.src || '';
+        if(!src){ ambient.pause(); ambient.src = ''; }
+        else{ ambient.src = src; ambient.play().catch(()=>{}); }
+        // mark checked state
+        document.querySelectorAll('.ambient input').forEach(i=>i.checked=false);
+        label.querySelector('input').checked = true;
+      });
+    });
+
+    // Sleep timer buttons
+    document.querySelectorAll('[data-min]').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const mins = Number(b.dataset.min);
+        if(timerId) clearTimeout(timerId);
+        timerStatus.textContent = `Timer: ${mins} minutes — will stop`;
+        timerId = setTimeout(()=>{ main.pause(); ambient.pause(); timerStatus.textContent = 'Timer: Stopped'; }, mins*60*1000);
+      });
+    });
+    document.getElementById('cancelTimer').addEventListener('click', ()=>{ if(timerId) clearTimeout(timerId); timerId=null; timerStatus.textContent='Timer: Off'; });
+
+    // File picker
+    filePicker.addEventListener('change', (e)=>{
+      const f = e.target.files[0];
+      if(!f) return;
+      const url = URL.createObjectURL(f);
+      main.src = url;
+      sourceName.textContent = f.name;
+      main.load();
+      main.play(); ambient.play().catch(()=>{});
+    });
+
+    useSample.addEventListener('click', ()=>{
+      main.src = 'https://cdn.pixabay.com/download/audio/2021/08/04/audio_9b2b2c63b9.mp3?filename=ocean-waves-10831.mp3';
+      sourceName.textContent = 'sample-track';
+      main.load(); main.play(); ambient.play().catch(()=>{});
+    });
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', (e)=>{
+      if(e.code==='Space'){ e.preventDefault(); if(main.paused) playBtn.click(); else pauseBtn.click(); }
+      if(e.key==='ArrowRight'){ main.currentTime = Math.min(main.duration || 0, main.currentTime + 10); }
+      if(e.key==='ArrowLeft'){ main.currentTime = Math.max(0, main.currentTime - 10); }
+      if(e.key==='ArrowUp'){ vol.value = Math.min(1, Number(vol.value) + 0.05); vol.dispatchEvent(new Event('input')); }
+      if(e.key==='ArrowDown'){ vol.value = Math.max(0, Number(vol.value) - 0.05); vol.dispatchEvent(new Event('input')); }
+    });
+
+    // Helpers
+    function updatePlayUI(playing){
+      if(playing){ playBtn.textContent='⏵ Playing'; playBtn.style.opacity=1; }
+      else{ playBtn.textContent='▶ Play'; }
+    }
+    function formatTime(secs){
+      if(!Number.isFinite(secs)) return '0:00';
+      const s = Math.floor(secs%60).toString().padStart(2,'0');
+      const m = Math.floor(secs/60);
+      return `${m}:${s}`;
+    }
+
+    // Friendly greeting based on hour
+    (function setGreeting(){
+      const hr = new Date().getHours();
+      const g = hr>=18 || hr<5 ? 'Good night' : hr<12 ? 'Good morning' : 'Good afternoon';
+      document.getElementById('greeting').textContent = g;
+    })();
+
+    // Small accessibility: focus styles
+    document.addEventListener('focusin', (e)=>{ e.target.style.outline = '2px solid rgba(137,194,255,0.14)'; });
+    document.addEventListener('focusout', (e)=>{ e.target.style.outline = 'none'; });
+
+    // Notes: To use your own "song.mp3" place it next to this HTML file and change source tag or use file picker.
+  </script></body>
+</html>
